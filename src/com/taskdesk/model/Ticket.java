@@ -1,6 +1,9 @@
+
 package com.taskdesk.model;
 
 public class Ticket {
+
+    private static int nextId = 100;
 
     private int id;
     private String title;
@@ -8,8 +11,8 @@ public class Ticket {
     private String status;
     private Agent assignedAgent;
 
-    public Ticket(int id, String title, String description) {
-        this.id = id;
+    public Ticket(String title, String description) {
+        this.id = ++nextId;
         this.title = title;
         this.description = description;
         this.status = "OPEN";
@@ -35,12 +38,29 @@ public class Ticket {
         return assignedAgent;
     }
 
+    public void changeStatus(String newStatus) {
+        if (newStatus.equals("OPEN") ||
+                newStatus.equals("IN_PROGRESS") ||
+                newStatus.equals("CLOSED")) {
+
+            this.status = newStatus;
+
+        } else {
+            System.out.println("Invalid ticket status!");
+        }
+    }
+
+    public void assignAgent(Agent agent) {
+        this.assignedAgent = agent;
+    }
+
     @Override
     public String toString() {
         return "Ticket ID: " + id +
                 ", Title: " + title +
-                ", description: " + description +
-                ", Status: " + status;
-
+                ", Description: " + description +
+                ", Status: " + status +
+                ", Assigned Agent: " +
+                (assignedAgent == null ? "Not Assigned" : assignedAgent.getName());
     }
 }
