@@ -1,7 +1,20 @@
 
 package com.taskdesk.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Ticket {
+
+    private List<Comment> comments = new ArrayList<>();
+
+    public void addComment(Comment comment) {
+        comments.add(comment);
+    }
+
+    public List<Comment> getComments() {
+        return comments;
+    }
 
     private static int nextId = 100;
 
@@ -63,4 +76,27 @@ public class Ticket {
                 ", Assigned Agent: " +
                 (assignedAgent == null ? "Not Assigned" : assignedAgent.getName());
     }
+
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Ticket ticket = (Ticket) obj;
+
+        return id == ticket.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
 }
